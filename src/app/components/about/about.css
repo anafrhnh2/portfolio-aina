@@ -1,0 +1,50 @@
+.about {
+  padding: 4rem 1.5rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.bio {
+  max-width: 65ch;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: #4b5563;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  padding: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.skill-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  background-color: #f3f4f6;
+  border-radius: 999px;
+}

@@ -1,0 +1,19 @@
+<section id="about" class="about">
+  <div class="container">
+    <h2>{{ sectionTitle }}</h2>
+    <p class="bio">{{ bio }}</p>
+
+    <div class="skills-grid">
+      @for (group of skillsGroups; track group.category) {
+        <div class="skill-card">
+          <h3>{{ group.category }}</h3>
+          <div class="skill-tags">
+            @for (skill of group.items; track skill) {
+              <span class="tag">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
