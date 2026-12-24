@@ -1,1 +1,36 @@
-<p>hero works!</p>
+<section id="hero" class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="container hero-layout">
+    <h1 class="script-title">
+      <span>Hey,</span>
+      <span>there</span>
+    </h1>
+
+    <div class="hero-portrait">
+        <img [src]="portraitUrl" alt="Portrait of Aina" />
+    </div>
+
+
+    <div class="hero-left">
+      <div class="big-name">
+        <div>I AM <span style="color:var(--highlight);">AINA</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+        <p class="specialty">
+        Fresh graduate of Software Engineering with a strong passion for
+        <span style="color: var(--highlight); font-weight: bold;">web development</span> and
+        <span style="color: var(--highlight); font-weight: bold;">software testing</span>.
+        Seeking opportunities to contribute my skills and enhance my knowledge in
+        these roles:
+        </p>
+      <div class="big-role">
+        @for (line of roleLines; track line) {
+          <div>{{ line }}</div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

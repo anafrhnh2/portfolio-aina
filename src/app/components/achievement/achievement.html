@@ -1,0 +1,68 @@
+<section id="achievements" class="achievements">
+  <div class="container">
+    <h2>{{ sectionTitle }}</h2>
+    <p class="intro">{{ intro }}</p>
+
+    <div class="achievements-grid">
+      @for (item of achievements; track item.title; let i = $index) {
+        <article
+          #achCard
+          class="ach-card"
+          [style.transition-delay]="i * 100 + 'ms'"
+        >
+          <div class="ach-top">
+            <span class="ach-category">{{ item.category }}</span>
+            <span class="ach-year">{{ item.year }}</span>
+          </div>
+
+          <h3 class="ach-title">{{ item.title }}</h3>
+          <p class="ach-issuer">{{ item.issuer }}</p>
+          <p class="ach-desc">{{ item.description }}</p>
+
+          <div class="ach-footer">
+            @if (item.highlight) {
+              <span class="ach-highlight">{{ item.highlight }}</span>
+            }
+
+            @if (item.image) {
+              <button
+                type="button"
+                class="cert-btn"
+                (click)="openPreview(item)"
+              >
+                View Certificate →
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Certificate / Photo Preview Lightbox -->
+@if (selectedAchievement; as ach) {
+  <div
+    class="lightbox-backdrop"
+    (click)="closePreview()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ach.title"
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="closePreview()"
+      aria-label="Close preview"
+    >
+      ✕
+    </button>
+
+    <figure class="lightbox-content" (click)="$event.stopPropagation()">
+      <img [src]="ach.image" [alt]="ach.title" class="lightbox-img" />
+      <figcaption class="lightbox-caption">
+        <strong>{{ ach.title }}</strong> — {{ ach.issuer }}
+      </figcaption>
+    </figure>
+  </div>
+}

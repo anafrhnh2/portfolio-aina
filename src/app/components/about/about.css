@@ -1,50 +1,601 @@
+/* ABOUT SECTION */
 .about {
-  padding: 4rem 1.5rem;
+  padding: 4rem 0;
 }
 
-.container {
-  max-width: 960px;
+.about .container {
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 0 2rem;   
 }
 
 h2 {
-  font-size: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text);
   margin-bottom: 1rem;
 }
 
 .bio {
-  max-width: 65ch;
-  line-height: 1.7;
+  max-width: 150ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: justify;
+  margin-bottom: 2.5rem;
+}
+
+/* EDUCATION SECTION */
+.education-wrapper {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1600px;
+}
+
+.edu-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.edu-hint {
+  font-size: 0.88rem;
+  color: #6b7280;
   margin-bottom: 2rem;
-  color: #4b5563;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+.book {
+  position: relative;
+  width: 300px;
+  height: 390px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.skill-card {
-  padding: 1.25rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+.book.open {
+  transform: translateX(150px);
 }
 
-.skill-card h3 {
-  font-size: 1rem;
+/* Each flippable sheet (front + back) */
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sheet.flipped {
+  transform: rotateY(-170deg);
+}
+
+.sheet-front,
+.sheet-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 4px 12px 12px 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-back {
+  transform: rotateY(180deg);
+  border-radius: 12px 4px 4px 12px;
+}
+
+/* Front Cover */
+.cover-front {
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(145deg, #1b365d 0%, #0f1f3d 100%);
+  color: #ffffff;
+  border-left: 8px solid #091326;
+  box-shadow: 0 14px 32px rgba(15, 31, 61, 0.3);
+}
+
+
+.cover-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  opacity: 0.9;
   margin-bottom: 0.75rem;
 }
 
-.skill-tags {
+.cover-title {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
+.cover-cta {
+  font-size: 0.82rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+}
+
+/* Inside Left Page (back of a flipped sheet) */
+.cover-back {
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  background: #faf6f0;
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.inside-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 18ch;
+}
+
+/* Education Content Page */
+.book-page {
+  background: #fffdfb;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #e5e7eb;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.page-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9e1d3a;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.5rem;
+}
+
+.edu-content {
+  border-left: 2px solid #9e1d3a;
+  padding-left: 1rem;
+  margin-bottom: auto;
+}
+
+.edu-year {
+  font-size: 0.82rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.edu-content h4 {
+  font-size: 1.2rem;
+  color: #111827;
+  margin: 0.4rem 0;
+  line-height: 1.3;
+}
+
+.edu-school {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 0.75rem;
+}
+
+.edu-details {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #6b7280;
+  margin: 0;
+}
+
+.page-number {
+  align-self: flex-end;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.75rem;
+}
+
+.edu-logo {
+  height: 44px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Stationary back cover underneath all sheets */
+.book-back-base {
+  position: absolute;
+  inset: 0;
+  background: #f3efe9;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px 12px 12px 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+}
+
+.end-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #9ca3af;
+}
+
+/* Controls below the book */
+.book-controls {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.book-btn {
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+  background: #9e1d3a;
+  border-color: #9e1d3a;
+  color: #ffffff;
+}
+
+.book-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.edu-bullets {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.edu-bullets li::marker {
+  color: #9e1d3a;
+}
+
+.project-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: #9e1d3a;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.project-badge:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+  .education-wrapper {
+    perspective: 1200px;
+    overflow: hidden; /* prevents horizontal scroll during flip */
+  }
+
+  .book {
+    width: min(300px, calc(100vw - 3rem));
+  }
+
+  .book.open {
+    transform: translateX(0);
+  }
+
+  .sheet {
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease 0.1s;
+  }
+
+  .sheet.flipped {
+    transform: rotateY(-110deg) translateX(-12px);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+
+/* --- WORK EXPERIENCE TIMELINE --- */
+.experience-wrapper {
+  margin-top: 5rem;
+}
+
+.exp-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-left: 2rem;
+}
+
+/* Vertical timeline rail */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, #1b365d, #9e1d3a, #e5e7eb);
+  border-radius: 999px;
+}
+
+/* Scroll-reveal initial state */
+.timeline-item {
+  position: relative;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Triggered when scrolled into view */
+.timeline-item.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glowing dot marker */
+.timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 1.5rem;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #1b365d;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.25);
+  border-color: #9e1d3a;
+  box-shadow: 0 0 0 6px rgba(158, 29, 58, 0.14);
+}
+
+/* Card with hover lift & animated left accent */
+.exp-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 31, 61, 0.04);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #1b365d 0%, #9e1d3a 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  border-color: #d1d5db;
+  box-shadow: 0 14px 32px rgba(15, 31, 61, 0.1);
+}
+
+.exp-card:hover::before {
+  transform: scaleY(1);
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exp-role {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f1f3d;
+  margin: 0 0 0.25rem;
+}
+
+.exp-company {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #4b5563;
+  margin: 0;
+}
+
+.exp-company span {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.exp-period {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1b365d;
+  background: #f0f4f8;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.exp-bullets {
+  margin: 0 0 1.25rem;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.exp-bullets li::marker {
+  color: #9e1d3a;
+}
+
+.exp-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.tag {
-  font-size: 0.85rem;
-  padding: 0.3rem 0.7rem;
-  background-color: #f3f4f6;
+.exp-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #9a3412;
+  background: #fff3e6;
+  border: 1px solid #fed7aa;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.exp-card:hover .exp-tag {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.exp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+/* Mobile responsiveness */
+/* Mobile responsiveness */
+@media (max-width: 680px) {
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-marker {
+    left: -1.5rem;
+  }
+
+  .exp-card {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .exp-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+} /* <-- close @media BEFORE the part-time styles */
+
+/* Part-time toggle button & animation (applies to desktop + mobile) */
+.part-time-toggle {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-exp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--highlight);
+  background: transparent;
+  color: var(--highlight);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.toggle-exp-btn:hover {
+  background: var(--highlight);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.part-time-timeline {
+  margin-top: 2rem;
+}
+
+.part-time-animate {
+  opacity: 0;
+  animation: slideFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

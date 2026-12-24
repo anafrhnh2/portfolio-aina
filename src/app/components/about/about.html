@@ -1,19 +1,183 @@
 <section id="about" class="about">
-  <div class="container">
-    <h2>{{ sectionTitle }}</h2>
-    <p class="bio">{{ bio }}</p>
+    <div class="container">
 
-    <div class="skills-grid">
-      @for (group of skillsGroups; track group.category) {
-        <div class="skill-card">
-          <h3>{{ group.category }}</h3>
-          <div class="skill-tags">
-            @for (skill of group.items; track skill) {
-              <span class="tag">{{ skill }}</span>
-            }
-          </div>
+        <!-- ABOUT -->
+        <h2>{{ sectionTitle }}</h2>
+        <p class="bio">{{ bio }}</p>
+
+
+        <!-- EDUCATION -->
+        <div class="education-wrapper">
+            <h3 class="edu-heading">Education</h3>
+            <p class="edu-hint">
+                @if (currentPage === 0) {
+                Click the cover to open
+                } @else {
+                Page {{ currentPage }} of {{ totalPages }}
+                }
+            </p>
+
+            <div class="book" [class.open]="currentPage > 0" (click)="nextPage()" role="button" tabindex="0"
+                (keydown.enter)="nextPage()" (keydown.space)="nextPage(); $event.preventDefault()"
+                aria-label="Flip education book page">
+                <!-- Sheet 0: Front Cover -->
+                <div class="sheet" [class.flipped]="currentPage > 0"
+                    [style.z-index]="currentPage > 0 ? 1 : totalPages + 2">
+                    <div class="sheet-front cover-front">
+                        <span class="cover-eyebrow">Aina Farhanah</span>
+                        <span class="cover-title">Education</span>
+                        <span class="cover-cta">Open Book →</span>
+                    </div>
+                    <div class="sheet-back cover-back">
+                        <p class="inside-quote">"Every chapter shapes who I am becoming."</p>
+                    </div>
+                </div>
+
+                <!-- One sheet per Education item -->
+                @for (edu of educationList; track edu.level; let i = $index) {
+                <div class="sheet" [class.flipped]="currentPage > i + 1" [style.z-index]="getSheetZIndex(i)">
+                    <!-- Front of sheet: Education details -->
+                    <div class="sheet-front book-page">
+                        <div class="page-header">
+                            <img [src]="edu.logo" [alt]="edu.institution + ' logo'" class="edu-logo" />
+                        </div>
+
+                        <div class="edu-content">
+                            <span class="edu-year">{{ edu.year }}</span>
+                            <h4>{{ edu.level }}</h4>
+                            <p class="edu-school">{{ edu.institution }}</p>
+
+                            <ul class="edu-bullets">
+                                @for (point of edu.details; track point) {
+                                <li>{{ point }}</li>
+                                }
+                            </ul>
+
+                            @if (edu.projectBadge) {
+                            <a [href]="edu.projectBadge.href" class="project-badge" (click)="$event.stopPropagation()">
+                                {{ edu.projectBadge.label }}
+                            </a>
+                            }
+                        </div>
+
+                        <span class="page-number">{{ i + 1 }}</span>
+                    </div>
+
+                    <div class="sheet-back cover-back">
+                        <p class="inside-quote">"{{ edu.quote }}"</p>
+                    </div>
+                </div>
+                }
+
+                <div class="book-back-base">
+                    <span class="end-note">End of Education</span>
+                </div>
+            </div>
+
+            <!-- Prev / Next Controls -->
+            <div class="book-controls">
+                <button type="button" class="book-btn" [disabled]="currentPage === 0" (click)="prevPage()">
+                    ← Prev
+                </button>
+                <button type="button" class="book-btn" (click)="nextPage()">
+                    {{ currentPage === totalPages ? 'Close Book' : 'Next →' }}
+                </button>
+            </div>
         </div>
-      }
+
+        <!-- WORK EXPERIENCE -->
+        <!-- WORK EXPERIENCE -->
+        <div class="experience-wrapper">
+            <h3 class="exp-heading">Work Experience</h3>
+
+            <!-- Main Internships Timeline -->
+            <div class="timeline">
+                @for (exp of experienceList; track exp.company; let i = $index) {
+                <div #expCard class="timeline-item" [style.transition-delay]="i * 120 + 'ms'">
+                    <div class="timeline-marker">
+                        <span class="timeline-dot"></span>
+                    </div>
+
+                    <article class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h4 class="exp-role">{{ exp.role }}</h4>
+                                <p class="exp-company">
+                                    {{ exp.company }} · <span>{{ exp.location }}</span>
+                                </p>
+                            </div>
+                            <span class="exp-period">{{ exp.period }}</span>
+                        </div>
+
+                        <ul class="exp-bullets">
+                            @for (point of exp.highlights; track point) {
+                            <li>{{ point }}</li>
+                            }
+                        </ul>
+
+                        <div class="exp-footer">
+                            <div class="exp-tags">
+                                @for (tag of exp.tags; track tag) {
+                                <span class="exp-tag">{{ tag }}</span>
+                                }
+                            </div>
+
+                            @if (exp.projectBadge) {
+                            <a [href]="exp.projectBadge.href" class="project-badge">
+                                {{ exp.projectBadge.label }}
+                            </a>
+                            }
+                        </div>
+                    </article>
+                </div>
+                }
+            </div>
+
+            <!-- Toggle Button for Part-Time Experience (placed AFTER the main timeline) -->
+            <div class="part-time-toggle">
+                <button type="button" class="toggle-exp-btn" (click)="togglePartTime()">
+                    {{ showPartTime ? 'Hide Part-Time Experience ↑' : 'View Part-Time Jobs (Soft Skills) ↓' }}
+                </button>
+            </div>
+
+            <!-- Collapsible Part-Time Timeline -->
+            @if (showPartTime) {
+            <div class="timeline part-time-timeline">
+                @for (exp of partTimeList; track exp.company; let i = $index) {
+                <div class="timeline-item in-view part-time-animate" [style.animation-delay]="i * 100 + 'ms'">
+                    <div class="timeline-marker">
+                        <span class="timeline-dot"></span>
+                    </div>
+
+                    <article class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h4 class="exp-role">{{ exp.role }}</h4>
+                                <p class="exp-company">
+                                    {{ exp.company }} · <span>{{ exp.location }}</span>
+                                </p>
+                            </div>
+                            <span class="exp-period">{{ exp.period }}</span>
+                        </div>
+
+                        <ul class="exp-bullets">
+                            @for (point of exp.highlights; track point) {
+                            <li>{{ point }}</li>
+                            }
+                        </ul>
+
+                        <div class="exp-footer">
+                            <div class="exp-tags">
+                                @for (tag of exp.tags; track tag) {
+                                <span class="exp-tag">{{ tag }}</span>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                }
+            </div>
+            }
+        </div>
     </div>
-  </div>
 </section>
