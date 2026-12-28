@@ -70,9 +70,9 @@ export class Contact implements AfterViewInit, OnDestroy {
     {
       label: 'My Resume',
       value: 'Resume Aina Farhanah',
-      href: 'resume/Resume_Aina-Farhanah.pdf',
+      href: 'resume/Resume_Aina_Farhanah.pdf',
       icon: 'resume',
-      download: 'Resume_Aina-Farhanah.pdf',
+      download: 'Resume_Aina_Farhanah.pdf',
     },
   ];
 

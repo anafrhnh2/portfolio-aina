@@ -197,7 +197,7 @@ export class Projects implements AfterViewInit, OnDestroy {
       title: 'ManiehsBox',
       role: 'Final Year Project',
       shortDescription:
-        'ManiehsBox is a web-based e-commerce and delivery system that allows customers to browse gift box catalogs, customize gift boxes, place orders, and make online payments. It also provides admin functionalities to manage product listings, inventory, and orders.',
+        'ManiehsBox is a web-based e-commerce and delivery system that allows customers to browse gift box catalogs, customize gift boxes, place orders...',
       coverImage: 'images/projects/m1.png',
       overview: [
         'ManiehsBox is a web-based e-commerce and delivery system that allows customers to browse gift box catalogs, customize gift boxes, place orders, and make online payments. It also provides admin functionalities to manage product listings, inventory, and orders.',
