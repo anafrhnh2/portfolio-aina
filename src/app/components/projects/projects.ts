@@ -193,6 +193,58 @@ export class Projects implements AfterViewInit, OnDestroy {
       githubUrl: 'https://github.com/beibei309/upsiconnect.git',
       
     },
+    {
+      title: 'ManiehsBox',
+      role: 'Final Year Project',
+      shortDescription:
+        'ManiehsBox is a web-based e-commerce and delivery system that allows customers to browse gift box catalogs, customize gift boxes, place orders, and make online payments. It also provides admin functionalities to manage product listings, inventory, and orders.',
+      coverImage: 'images/projects/m1.png',
+      overview: [
+        'ManiehsBox is a web-based e-commerce and delivery system that allows customers to browse gift box catalogs, customize gift boxes, place orders, and make online payments. It also provides admin functionalities to manage product listings, inventory, and orders.',
+        'Developed the user interface and implemented the core functionality of the e-commerce platform.',
+      ],
+      stats: [
+        { value: 'Top 3', label: "award at Diploma Innovative & Creative Project Exhibition (DICE '23)" },
+        { value: 'E-Commerce', label: 'gift box ordering and delivery web system' },
+        { value: '2 Modules', label: 'customer storefront and admin management' },
+        { value: '5 Technologies', label: 'HTML, CSS, JavaScript, PHP and MySQL' },
+      ],
+      whatIDid: [
+        'Designed the system using use case and class diagrams.',
+        'Developed the user interface for the product catalogue, checkout, order details and receipt pages.',
+        'Implemented gift box customisation, order placement and online payment features.',
+        'Built admin functions to manage product listings, inventory and orders.',
+        'Designed and integrated a MySQL database to store product, customer and order records.',
+      ],
+      attachments: [
+        {
+          image: 'images/projects/m2.png',
+          caption: 'Product catalogue page',
+        },
+        {
+          image: 'images/projects/m3.png',
+          caption: 'Order details page',
+        },
+        {
+          image: 'images/projects/m4.png',
+          caption: 'Checkout page',
+        },
+        {
+          image: 'images/projects/m5.png',
+          caption: 'Receipt UI after successful payment',
+        },
+        {
+          image: 'images/projects/m6.png',
+          caption: 'Class Diagram',
+        },
+        {
+          image: 'images/projects/m7.png',
+          caption: 'Use Case Diagram',
+        },
+      ],
+      techStack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+      
+    },
   ];
 
   ngAfterViewInit() {
