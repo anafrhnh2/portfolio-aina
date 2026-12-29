@@ -68,6 +68,7 @@ export class Projects implements AfterViewInit, OnDestroy {
         'Ensure both User and Admin receive email notifications for MyID Access application status updates and changes to sandbox and production URLs.',
         'Designed the Oracle Database table structure by determining the appropriate columns and data types, then integrated the database with the system\'s application logic and functionality.',
         'Used Postman to verify the API endpoints for MyID Access submission workflow and email notifications.',
+        'Reviewed and sanitized backend API response payloads to prevent sensitive information leaks from appearing in client network responses.',
         'Manually designed and documented test cases, including test scenarios, test steps, and preconditions, covering 150 test cases for MVP 1 and 74 test cases for MVP 2.',
         'Run the test cases and report the bugs to the development team. Verify the bug fixes and retest the test cases.',
       ],
